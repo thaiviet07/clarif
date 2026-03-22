@@ -1,0 +1,376 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+:root {
+  --curve-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --curve-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --curve-snappy: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+:root {
+  font-family: 'Inter', sans-serif;
+  color: #183b68;
+  background:
+    radial-gradient(circle at top right, rgba(23, 63, 138, 0.1), transparent 18%),
+    radial-gradient(circle at 16% 80%, rgba(11, 110, 79, 0.08), transparent 20%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0)),
+    #eff4fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #eff4fb;
+  background-image:
+    linear-gradient(rgba(23, 63, 138, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 63, 138, 0.035) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 78% 14%, rgba(23, 63, 138, 0.08), transparent 14%),
+    radial-gradient(circle at 18% 72%, rgba(11, 110, 79, 0.06), transparent 18%);
+  opacity: 0.5;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.glass-panel {
+  border-radius: 16px;
+  border: 1px solid #d8e2f0;
+  background: linear-gradient(180deg, #ffffff, #f7faff);
+  backdrop-filter: none;
+  box-shadow: 0px 12px 28px rgba(17, 34, 68, 0.06);
+  transition:
+    transform 320ms var(--curve-standard),
+    box-shadow 320ms var(--curve-standard),
+    border-color 260ms var(--curve-standard),
+    background 260ms var(--curve-standard);
+}
+
+.motion-shell {
+  animation: shellEnter 720ms var(--curve-soft) both;
+}
+
+.motion-surface {
+  animation: surfaceEnter 760ms var(--curve-soft) both;
+}
+
+.motion-pop {
+  animation: popEnter 580ms var(--curve-snappy) both;
+}
+
+.motion-slide-up {
+  animation: slideUpEnter 700ms var(--curve-soft) both;
+}
+
+.motion-slide-left {
+  animation: slideLeftEnter 720ms var(--curve-soft) both;
+}
+
+.motion-slide-right {
+  animation: slideRightEnter 720ms var(--curve-soft) both;
+}
+
+.motion-curve-hover {
+  transition:
+    transform 320ms var(--curve-standard),
+    box-shadow 320ms var(--curve-standard),
+    border-color 260ms var(--curve-standard),
+    background 260ms var(--curve-standard);
+}
+
+.motion-curve-hover:hover {
+  transform: translateY(-2px) scale(1.002);
+  box-shadow: 0px 18px 38px rgba(17, 34, 68, 0.1);
+}
+
+.motion-dock {
+  animation: dockFloat 760ms var(--curve-snappy) both;
+}
+
+.motion-panel {
+  animation: panelReveal 420ms var(--curve-soft) both;
+}
+
+.motion-pill {
+  transition:
+    transform 260ms var(--curve-standard),
+    background-color 240ms var(--curve-standard),
+    border-color 240ms var(--curve-standard),
+    color 240ms var(--curve-standard),
+    box-shadow 260ms var(--curve-standard);
+}
+
+.motion-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: 0px 10px 22px rgba(17, 34, 68, 0.08);
+}
+
+.motion-progress {
+  transition:
+    width 720ms var(--curve-standard),
+    background-color 260ms var(--curve-standard),
+    opacity 260ms var(--curve-standard),
+    transform 320ms var(--curve-standard);
+  transform-origin: left center;
+}
+
+.motion-float {
+  animation: ambientFloat 5.2s ease-in-out infinite;
+}
+
+.motion-pulse-blue {
+  animation: pulseBlue 2.4s ease-in-out infinite;
+}
+
+.motion-stagger-1 {
+  animation-delay: 40ms;
+}
+
+.motion-stagger-2 {
+  animation-delay: 90ms;
+}
+
+.motion-stagger-3 {
+  animation-delay: 140ms;
+}
+
+.motion-stagger-4 {
+  animation-delay: 190ms;
+}
+
+.motion-stagger-5 {
+  animation-delay: 240ms;
+}
+
+.motion-stagger-6 {
+  animation-delay: 290ms;
+}
+
+.motion-stagger-7 {
+  animation-delay: 340ms;
+}
+
+.motion-stagger-8 {
+  animation-delay: 390ms;
+}
+
+@keyframes shellEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes surfaceEnter {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes popEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slideUpEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideLeftEnter {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideRightEnter {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes panelReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dockFloat {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ambientFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes pulseBlue {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(23, 63, 138, 0.22);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(23, 63, 138, 0);
+  }
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: rgba(17, 34, 68, 0.04);
+}
+
+*::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: rgba(23, 63, 138, 0.18);
+  background-clip: padding-box;
+}
+
+.prose {
+  color: #60708c;
+}
+
+.prose :where(h1, h2, h3, h4) {
+  color: #183b68;
+  letter-spacing: -0.02em;
+}
+
+.prose :where(code) {
+  border-radius: 0.5rem;
+  background: #eef4ff;
+  padding: 0.15rem 0.35rem;
+  color: #102a56;
+}
+
+.prose :where(code)::before,
+.prose :where(code)::after {
+  content: '';
+}
+
+.prose :where(pre) {
+  overflow-x: auto;
+  border: 1px solid #d8e2f0;
+  border-radius: 1rem;
+  background: #f7faff;
+  padding: 1rem;
+}
+
+.prose :where(ul, ol) {
+  padding-left: 1.2rem;
+}
+
+.prose :where(li)::marker {
+  color: #60708c;
+}
+
+.prose :where(strong) {
+  color: #102a56;
+}
+
+.prose :where(blockquote) {
+  border-left: 3px solid #173f8a;
+  color: #183b68;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
